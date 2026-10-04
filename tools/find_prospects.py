@@ -51,10 +51,16 @@ def fetch(query, lat, lon):
         "pb": (f"!4m12!1m3!1d14000!2d{lon}!3d{lat}!2m3!1f0!2f0!3f0"
                "!3m2!1i1280!2i800!4f13.1!7i20!10b1"),
     })
-    out = subprocess.run(
-        ["curl", "-sS", "-m", "40", "-A", UA, "-b", CONSENT, url],
-        capture_output=True, text=True)
-    text = out.stdout
+    try:
+        out = subprocess.run(["curl", "-sS", "-m", "40", "-A", UA, "-b", CONSENT, url],
+                             capture_output=True)
+    except FileNotFoundError:
+        sys.exit("Lipsește 'curl'. Pe Windows 10/11 vine instalat; altfel: https://curl.se/download.html")
+    # Decodăm noi, în UTF-8: pe Windows codificarea locală strică textul rusesc.
+    text = out.stdout.decode("utf-8", "replace")
+    if not text:
+        print("  (fără răspuns de la Google)", file=sys.stderr)
+        return ""
     return text[text.index("\n") + 1:] if "\n" in text else ""
 
 
@@ -125,6 +131,10 @@ def main():
     parser.add_argument("--all", action="store_true",
                         help="arată și afacerile care au deja site")
     args = parser.parse_args()
+
+    # Consola Windows nu scrie chirilice cu codificarea ei implicită.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
     key = args.city.lower().replace("ё", "ё")
     if key not in CITIES:
