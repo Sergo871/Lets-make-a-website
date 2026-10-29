@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wizard Chess · AI vs AI</title>
+  <meta name="description" content="Șah 3D în care două inteligențe artificiale joacă una împotriva celeilalte.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="Tabla de șah 3D"></canvas>
+
+  <div id="loader" class="loader" role="status">
+    <div class="orb"></div>
+    <p>Se pregătește tabla…</p>
+  </div>
+
+  <aside class="panel" aria-label="Panou de control">
+    <header class="panel-head">
+      <h1>Wizard Chess</h1>
+      <p class="subtitle">AI contra AI</p>
+    </header>
+
+    <div id="status" class="status" aria-live="polite">Apasă „Start” ca să înceapă partida.</div>
+
+    <div class="players">
+      <section class="player" data-side="w">
+        <div class="player-head">
+          <span class="dot dot-w" aria-hidden="true"></span>
+          <h2>Albele</h2>
+          <span class="thinking" hidden>gândește…</span>
+        </div>
+        <label class="field">
+          <span>Jucător</span>
+          <select class="engine">
+            <option value="stockfish">Stockfish</option>
+            <option value="gemini" disabled>Gemini (necesită cheie API)</option>
+          </select>
+        </label>
+        <label class="field level-field">
+          <span>Nivel <output class="level-out">12</output>/20</span>
+          <input class="level" type="range" min="0" max="20" value="12">
+        </label>
+      </section>
+
+      <section class="player" data-side="b">
+        <div class="player-head">
+          <span class="dot dot-b" aria-hidden="true"></span>
+          <h2>Negrele</h2>
+          <span class="thinking" hidden>gândește…</span>
+        </div>
+        <label class="field">
+          <span>Jucător</span>
+          <select class="engine">
+            <option value="stockfish">Stockfish</option>
+            <option value="gemini" disabled>Gemini (necesită cheie API)</option>
+          </select>
+        </label>
+        <label class="field level-field">
+          <span>Nivel <output class="level-out">8</output>/20</span>
+          <input class="level" type="range" min="0" max="20" value="8">
+        </label>
+      </section>
+    </div>
+
+    <label class="field">
+      <span>Pauză între mutări: <output id="speed-out">0.8</output> s</span>
+      <input id="speed" type="range" min="0" max="3" step="0.1" value="0.8">
+    </label>
+
+    <label class="check">
+      <input id="autoplay" type="checkbox" checked>
+      <span>Partidă nouă automat la final</span>
+    </label>
+
+    <div class="buttons">
+      <button id="toggle" class="btn primary" type="button">Start</button>
+      <button id="reset" class="btn" type="button">Partidă nouă</button>
+    </div>
+
+    <div class="score" aria-label="Scor">
+      <div><span class="dot dot-w" aria-hidden="true"></span> <strong id="score-w">0</strong></div>
+      <div>Remize <strong id="score-d">0</strong></div>
+      <div><span class="dot dot-b" aria-hidden="true"></span> <strong id="score-b">0</strong></div>
+    </div>
+
+    <section class="moves-wrap">
+      <h2>Mutări</h2>
+      <ol id="moves" class="moves"></ol>
+    </section>
+  </aside>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
