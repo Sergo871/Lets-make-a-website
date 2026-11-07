@@ -74,9 +74,13 @@ scp -i cale/catre/cheia.key -r chess ubuntu@IP-PUBLIC:~/
 ssh -i cale/catre/cheia.key ubuntu@IP-PUBLIC "cd chess && sudo bash deploy/oracle-setup.sh"
 ```
 
-Scriptul instalează Node.js, copiază aplicația în `/opt/wizard-chess`, o pornește ca serviciu
-(`wizard-chess`) care repornește singur și deschide portul 80 în firewall-ul VM-ului.
-La final jocul e la **http://IP-PUBLIC/**.
+Scriptul instalează Node.js, copiază aplicația în `/opt/wizard-chess` și o pornește ca serviciu
+(`wizard-chess`) care repornește singur:
+
+- dacă portul 80 e liber, jocul e la **http://IP-PUBLIC/**;
+- dacă pe VM rulează deja un site cu nginx pe portul 80, scriptul nu-l atinge: jocul rulează intern
+  (portul 8081) și nginx îl publică la **http://IP-PUBLIC/chess/**. Dacă nginx nu poate fi folosit,
+  jocul rămâne pe portul 8081 și trebuie deschis și el în Security List.
 
 ### 4. Gemini (opțional)
 

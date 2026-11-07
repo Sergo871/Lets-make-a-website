@@ -119,7 +119,10 @@ async function askGemini(payload) {
 
 async function handleGeminiMove(req, res) {
   if (!GEMINI_API_KEY) return sendJson(res, 503, { error: 'Gemini is not configured on this server' });
-  const ip = req.socket.remoteAddress || 'unknown';
+  // Behind the local nginx every request comes from loopback; use the client address nginx passes on.
+  const peer = req.socket.remoteAddress || 'unknown';
+  const forwarded = /^(127\.|::1$|::ffff:127\.)/.test(peer) ? req.headers['x-forwarded-for'] : '';
+  const ip = (forwarded && String(forwarded).split(',')[0].trim()) || peer;
   if (rateLimited(ip)) return sendJson(res, 429, { error: 'Too many requests, slow down' });
 
   let payload;
