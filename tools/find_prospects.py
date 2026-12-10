@@ -95,9 +95,9 @@ NOT_A_SITE = re.compile(
 # Un "nume" care începe cu un cuvânt de stradă e de fapt o adresă prinsă
 # greșit, nu o afacere.
 STREET = re.compile(
-    r"(Strada|Str\\.|Bulevardul|Bd\\.|Calea|Piața|Piata|Șoseaua|Soseaua|Aleea|"
-    r"Splaiul|Intrarea|ул\\.|улица|бульвар|бул\\.|переулок|Via|Viale|Corso|C\\.so|"
-    r"Calle|Carrer|Avenida|Av\\.|Plaza|Rue|Street|Road|Lane|Avenue)\\b", re.I)
+    r"(Strada|Str\.|Bulevardul|Bd\.|Calea|Piața|Piata|Șoseaua|Soseaua|Aleea|"
+    r"Splaiul|Intrarea|ул\.|улица|бульвар|бул\.|переулок|Via|Viale|Corso|C\.so|"
+    r"Calle|Carrer|Avenida|Av\.|Plaza|Rue|Street|Road|Lane|Avenue)\b", re.I)
 SOCIAL = re.compile(r"instagram|facebook|vk\.com|t\.me|telegram", re.I)
 
 
