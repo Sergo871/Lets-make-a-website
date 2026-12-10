@@ -1,0 +1,153 @@
+﻿city,name,reviews,rating,address,social,maps
+București,Grand Café Van Gogh,13571,,Strada Smârdan 9,,https://www.google.com/maps/search/?api=1&query=Grand%20Caf%C3%A9%20Van%20Gogh%20Strada%20Sm%C3%A2rdan%209
+Cluj,Restaurant Roata,6917,,Strada Alexandru Ciurea 6,https://www.facebook.com/RestaurantRoataCluj/,https://www.google.com/maps/search/?api=1&query=Restaurant%20Roata%20Strada%20Alexandru%20Ciurea%206
+Cluj,Zama,5388,,Str. Napoca 16,,https://www.google.com/maps/search/?api=1&query=Zama%20Str.%20Napoca%2016
+Cluj,"Che Guevara Social, Palatul Josika, 400015",4694,,Piața Unirii 10,https://www.facebook.com/CheGuevaraSocialPub,https://www.google.com/maps/search/?api=1&query=Che%20Guevara%20Social%2C%20Palatul%20Josika%2C%20400015%20Pia%C8%9Ba%20Unirii%2010
+Constanța,The Boat Restaurant,3956,,Strada Lebedei 16,,https://www.google.com/maps/search/?api=1&query=The%20Boat%20Restaurant%20Strada%20Lebedei%2016
+Constanța,Bacaro,3900,,Strada Marinei,https://m.facebook.com/BacaroPort/,https://www.google.com/maps/search/?api=1&query=Bacaro%20Strada%20Marinei
+Cluj,Klausen Pub,3886,,Strada Georges Clemenceau nr 1,,https://www.google.com/maps/search/?api=1&query=Klausen%20Pub%20Strada%20Georges%20Clemenceau%20nr%201
+Constanța,Irish Pub,3829,,Strada Ștefan cel Mare 1,,https://www.google.com/maps/search/?api=1&query=Irish%20Pub%20Strada%20%C8%98tefan%20cel%20Mare%201
+București,Un Poco Pizza Fresca,3483,,Strada Frigului 41,,https://www.google.com/maps/search/?api=1&query=Un%20Poco%20Pizza%20Fresca%20Strada%20Frigului%2041
+Timișoara,The Scotland Yard,3411,,Strada Eugeniu de Savoya 9,https://www.facebook.com/scotlandyard.timisoara/,https://www.google.com/maps/search/?api=1&query=The%20Scotland%20Yard%20Strada%20Eugeniu%20de%20Savoya%209
+Constanța,Öz Demir,3264,,Strada Labirint 16,,https://www.google.com/maps/search/?api=1&query=%C3%96z%20Demir%20Strada%20Labirint%2016
+București,buoni e bravi - Piața Rosetti,3264,,Piața C. A. Rosetti 3,,https://www.google.com/maps/search/?api=1&query=buoni%20e%20bravi%20-%20Pia%C8%9Ba%20Rosetti%20Pia%C8%9Ba%20C.%20A.%20Rosetti%203
+Timișoara,The 80's Pub,3229,,Str. Arieș 19,https://m.facebook.com/The80sPub/,https://www.google.com/maps/search/?api=1&query=The%2080%27s%20Pub%20Str.%20Arie%C8%99%2019
+Sibiu,Music Pub,3194,,Piața Mică 23,https://m.facebook.com/MusicPubSibiu/#!/MusicPubSibiu/,https://www.google.com/maps/search/?api=1&query=Music%20Pub%20Pia%C8%9Ba%20Mic%C4%83%2023
+Brașov,Artegianale,3158,,Strada Lucian Blaga 13,https://www.instagram.com/artegianale.lifestyle,https://www.google.com/maps/search/?api=1&query=Artegianale%20Strada%20Lucian%20Blaga%2013
+Constanța,Restaurant Toscana,3129,,Strada Mircea cel Bătrân 103,,https://www.google.com/maps/search/?api=1&query=Restaurant%20Toscana%20Strada%20Mircea%20cel%20B%C4%83tr%C3%A2n%20103
+Cluj,Shadow Cafe-Bar,2996,,Strada Vasile Goldiș 1,,https://www.google.com/maps/search/?api=1&query=Shadow%20Cafe-Bar%20Strada%20Vasile%20Goldi%C8%99%201
+Brașov,Pizza Delicio,2993,,Strada 13 Decembrie 109B,,https://www.google.com/maps/search/?api=1&query=Pizza%20Delicio%20Strada%2013%20Decembrie%20109B
+București,"Nea Mitica Pizza, Pasta & More",2779,,Bulevardul Corneliu Coposu 6 - 8,https://www.instagram.com/amorerotondopizza,https://www.google.com/maps/search/?api=1&query=Nea%20Mitica%20Pizza%2C%20Pasta%20%26%20More%20Bulevardul%20Corneliu%20Coposu%206%20-%208
+Iași,Beer Zone,2569,,Strada Alexandru Lăpușneanu nr. 16,,https://www.google.com/maps/search/?api=1&query=Beer%20Zone%20Strada%20Alexandru%20L%C4%83pu%C8%99neanu%20nr.%2016
+Cluj,Vibe Fusion & Restaurant Sushi Cluj,2514,,Strada Zorilor 25,,https://www.google.com/maps/search/?api=1&query=Vibe%20Fusion%20%26%20Restaurant%20Sushi%20Cluj%20Strada%20Zorilor%2025
+Constanța,Pizzeria Locale Constanta,2514,,Bulevardul Tomis,,https://www.google.com/maps/search/?api=1&query=Pizzeria%20Locale%20Constanta%20Bulevardul%20Tomis
+Constanța,Bulevardul Tomis,2514,,Piața Ovidiu 3,,https://www.google.com/maps/search/?api=1&query=Bulevardul%20Tomis%20Pia%C8%9Ba%20Ovidiu%203
+Sibiu,Lumos - Coffee and brunch,2470,,Strada Mitropoliei 1,,https://www.google.com/maps/search/?api=1&query=Lumos%20-%20Coffee%20and%20brunch%20Strada%20Mitropoliei%201
+Iași,Legend Pub,2432,,Strada Anastasie Panu 31,https://www.facebook.com/LegendIasi/,https://www.google.com/maps/search/?api=1&query=Legend%20Pub%20Strada%20Anastasie%20Panu%2031
+București,Coftale Specialty Coffee Shop,2216,,Strada Ștefan Mihăileanu 42,,https://www.google.com/maps/search/?api=1&query=Coftale%20Specialty%20Coffee%20Shop%20Strada%20%C8%98tefan%20Mih%C4%83ileanu%2042
+Iași,Bistro Felix,2162,,Strada Nicolae Gane 1,https://m.facebook.com/BistroFelix-1683485245252220/,https://www.google.com/maps/search/?api=1&query=Bistro%20Felix%20Strada%20Nicolae%20Gane%201
+Iași,Cannoleria - Restaurant italian Iasi,2070,,Strada Sfântul Atanasie 21,,https://www.google.com/maps/search/?api=1&query=Cannoleria%20-%20Restaurant%20italian%20Iasi%20Strada%20Sf%C3%A2ntul%20Atanasie%2021
+Iași,Buena Vista,2057,,Str. Sfântul Petru Movilă Nr. 43,https://www.facebook.com/buenavistaofficial,https://www.google.com/maps/search/?api=1&query=Buena%20Vista%20Str.%20Sf%C3%A2ntul%20Petru%20Movil%C4%83%20Nr.%2043
+Cluj,Joben Experience Bar,1946,,Str. Avram Iancu 29,,https://www.google.com/maps/search/?api=1&query=Joben%20Experience%20Bar%20Str.%20Avram%20Iancu%2029
+Timișoara,Scârț Loc Lejer,1945,,Strada Arhitect Laszlo Szekely 1,https://www.facebook.com/scartloclejer,https://www.google.com/maps/search/?api=1&query=Sc%C3%A2r%C8%9B%20Loc%20Lejer%20Strada%20Arhitect%20Laszlo%20Szekely%201
+Iași,Toujours,1943,,Strada Gându nr. 2,https://www.facebook.com/Restaurant.Toujours,https://www.google.com/maps/search/?api=1&query=Toujours%20Strada%20G%C3%A2ndu%20nr.%202
+Cluj,Insomnia,1890,,Str. Universității 2,https://www.facebook.com/share/1Kem4ZFf3y/,https://www.google.com/maps/search/?api=1&query=Insomnia%20Str.%20Universit%C4%83%C8%9Bii%202
+Sibiu,Oldies Pub,1784,,Strada Nicolae Bălcescu 13,,https://www.google.com/maps/search/?api=1&query=Oldies%20Pub%20Strada%20Nicolae%20B%C4%83lcescu%2013
+Constanța,Tomis Pub,1748,,Piața Ovidiu 13,,https://www.google.com/maps/search/?api=1&query=Tomis%20Pub%20Pia%C8%9Ba%20Ovidiu%2013
+Constanța,London Pub,1706,,Strada Decebal nr.17,http://www.facebook.com/londonspub,https://www.google.com/maps/search/?api=1&query=London%20Pub%20Strada%20Decebal%20nr.17
+Brașov,Dolissima Bistrot,1649,,Piața Sfatului 7,,https://www.google.com/maps/search/?api=1&query=Dolissima%20Bistrot%20Pia%C8%9Ba%20Sfatului%207
+Cluj,Mare Nera,1638,,Strada Gheorghe Șincai 9,,https://www.google.com/maps/search/?api=1&query=Mare%20Nera%20Strada%20Gheorghe%20%C8%98incai%209
+Sibiu,Gogosh Coffee&Donuts,1609,,Strada Radu Stanca 1,,https://www.google.com/maps/search/?api=1&query=Gogosh%20Coffee%26Donuts%20Strada%20Radu%20Stanca%201
+București,Bucătăria.localfood,1457,,Strada Ion Slătineanu 30,,https://www.google.com/maps/search/?api=1&query=Buc%C4%83t%C4%83ria.localfood%20Strada%20Ion%20Sl%C4%83tineanu%2030
+Iași,"La Bază, Galeriile Stefan cel Mare",1398,,Bulevardul Ștefan cel Mare și Sfânt,https://www.facebook.com/BarLaBaza,https://www.google.com/maps/search/?api=1&query=La%20Baz%C4%83%2C%20Galeriile%20Stefan%20cel%20Mare%20Bulevardul%20%C8%98tefan%20cel%20Mare%20%C8%99i%20Sf%C3%A2nt
+Cluj,Hardward Pub (Hard Club),1394,,Str. Republicii 110,https://www.facebook.com/hardwardpub,https://www.google.com/maps/search/?api=1&query=Hardward%20Pub%20%28Hard%20Club%29%20Str.%20Republicii%20110
+Sibiu,The Corner Factory pub & more,1392,,Str. Vasile Cârlova 6,https://www.facebook.com/thecornerfactory/,https://www.google.com/maps/search/?api=1&query=The%20Corner%20Factory%20pub%20%26%20more%20Str.%20Vasile%20C%C3%A2rlova%206
+Brașov,"Opus 9- Brunch, Coffee & Cocktails House",1380,,Piața George Enescu Miles From,,https://www.google.com/maps/search/?api=1&query=Opus%209-%20Brunch%2C%20Coffee%20%26%20Cocktails%20House%20Pia%C8%9Ba%20George%20Enescu%20Miles%20From
+Brașov,Piața George Enescu Miles From,1380,,Piața Sfatului 9,,https://www.google.com/maps/search/?api=1&query=Pia%C8%9Ba%20George%20Enescu%20Miles%20From%20Pia%C8%9Ba%20Sfatului%209
+Timișoara,Joy Pub,1348,,Strada Barbu Iscovescu nr. 2 parter,,https://www.google.com/maps/search/?api=1&query=Joy%20Pub%20Strada%20Barbu%20Iscovescu%20nr.%202%20parter
+București,Robescu 14-The Potion Bar,1331,,Strada Robescu F. Constantin 14,http://facebook.com/robescu14,https://www.google.com/maps/search/?api=1&query=Robescu%2014-The%20Potion%20Bar%20Strada%20Robescu%20F.%20Constantin%2014
+Sibiu,Cucina di Paolo,1327,,Piața Mare 10,,https://www.google.com/maps/search/?api=1&query=Cucina%20di%20Paolo%20Pia%C8%9Ba%20Mare%2010
+Sibiu,St. Andrew's Scottish Pub,1323,,Str. Avram Iancu 11,,https://www.google.com/maps/search/?api=1&query=St.%20Andrew%27s%20Scottish%20Pub%20Str.%20Avram%20Iancu%2011
+București,George and Dragon,1265,,Strada Cuza Vodă 46,,https://www.google.com/maps/search/?api=1&query=George%20and%20Dragon%20Strada%20Cuza%20Vod%C4%83%2046
+Constanța,Pizza ANTICO,1262,,Strada Nicolae Iorga 48,https://m.facebook.com/anticopizzeria/,https://www.google.com/maps/search/?api=1&query=Pizza%20ANTICO%20Strada%20Nicolae%20Iorga%2048
+București,Corks Cozy Winebar,1256,,Strada Băcani 1,,https://www.google.com/maps/search/?api=1&query=Corks%20Cozy%20Winebar%20Strada%20B%C4%83cani%201
+Constanța,Barissimo,1238,,Bulevardul Ferdinand 30,,https://www.google.com/maps/search/?api=1&query=Barissimo%20Bulevardul%20Ferdinand%2030
+Constanța,Noi,1157,,Bulevardul Mamaia 284,https://www.facebook.com/mindfluid.bar.7/,https://www.google.com/maps/search/?api=1&query=Noi%20Bulevardul%20Mamaia%20284
+Constanța,Luv Caffė & Bistro,1110,,Bulevardul Alexandru Lăpușneanu 116C,https://www.facebook.com/LuvCaffe/,https://www.google.com/maps/search/?api=1&query=Luv%20Caff%C4%97%20%26%20Bistro%20Bulevardul%20Alexandru%20L%C4%83pu%C8%99neanu%20116C
+București,Twenty Eight,1108,,Strada Ion Câmpineanu 23,https://www.facebook.com/twentyeightcaffee/,https://www.google.com/maps/search/?api=1&query=Twenty%20Eight%20Strada%20Ion%20C%C3%A2mpineanu%2023
+București,Restaurant TOKA,1079,,Calea Călărașilor 78,,https://www.google.com/maps/search/?api=1&query=Restaurant%20TOKA%20Calea%20C%C4%83l%C4%83ra%C8%99ilor%2078
+Oradea,The Dripper,1073,,Strada Vasile Alecsandri 9,https://www.facebook.com/thedripper1.0/,https://www.google.com/maps/search/?api=1&query=The%20Dripper%20Strada%20Vasile%20Alecsandri%209
+Iași,Rock'n'Rolla,1073,,Strada Grigore Ghica Vodă 14,,https://www.google.com/maps/search/?api=1&query=Rock%27n%27Rolla%20Strada%20Grigore%20Ghica%20Vod%C4%83%2014
+București,FORMA Coffee Shop & Art Gallery,1064,,Bulevardul Regina Elisabeta 13,,https://www.google.com/maps/search/?api=1&query=FORMA%20Coffee%20Shop%20%26%20Art%20Gallery%20Bulevardul%20Regina%20Elisabeta%2013
+Oradea,Morrigan's Coffe & Pub,1062,,Strada Vasile Alecsandri 19,,https://www.google.com/maps/search/?api=1&query=Morrigan%27s%20Coffe%20%26%20Pub%20Strada%20Vasile%20Alecsandri%2019
+Brașov,Street Cafe and Pub Brasov,1061,,Strada Republicii 56,,https://www.google.com/maps/search/?api=1&query=Street%20Cafe%20and%20Pub%20Brasov%20Strada%20Republicii%2056
+Cluj,STORIA Cucina Centrale,1055,,Piața Unirii 16,,https://www.google.com/maps/search/?api=1&query=STORIA%20Cucina%20Centrale%20Pia%C8%9Ba%20Unirii%2016
+București,Rainbow Coffee&more,1029,,Bulevardul Decebal 14,,https://www.google.com/maps/search/?api=1&query=Rainbow%20Coffee%26more%20Bulevardul%20Decebal%2014
+Timișoara,acas specialty coffee,1023,,Strada Ciprian Porumbescu 32,,https://www.google.com/maps/search/?api=1&query=acas%20specialty%20coffee%20Strada%20Ciprian%20Porumbescu%2032
+Cluj,Bistro La Turku,1011,,Strada Iuliu Hațieganu 13,,https://www.google.com/maps/search/?api=1&query=Bistro%20La%20Turku%20Strada%20Iuliu%20Ha%C8%9Bieganu%2013
+Sibiu,La pizza napoletana,1010,,Piața Mare 6,,https://www.google.com/maps/search/?api=1&query=La%20pizza%20napoletana%20Pia%C8%9Ba%20Mare%206
+București,Human Coffee,1001,,Strada Elena Cuza 8,,https://www.google.com/maps/search/?api=1&query=Human%20Coffee%20Strada%20Elena%20Cuza%208
+Brașov,Albert Social Bistro,997,,Strada Republicii 38,,https://www.google.com/maps/search/?api=1&query=Albert%20Social%20Bistro%20Strada%20Republicii%2038
+Brașov,Shake Coffee,991,,Strada Sfântul Ioan 30,https://www.facebook.com/ShakeCoffeeBrasov/,https://www.google.com/maps/search/?api=1&query=Shake%20Coffee%20Strada%20Sf%C3%A2ntul%20Ioan%2030
+București,Halftime Pub,966,,Strada Gabroveni 14,,https://www.google.com/maps/search/?api=1&query=Halftime%20Pub%20Strada%20Gabroveni%2014
+Brașov,Galleria Art & Coffee,948,,Strada Colonel Ion Buzoianu 1A,,https://www.google.com/maps/search/?api=1&query=Galleria%20Art%20%26%20Coffee%20Strada%20Colonel%20Ion%20Buzoianu%201A
+București,Zepelin 1929 Resto-Bar,947,,Strada Slobozia 15,,https://www.google.com/maps/search/?api=1&query=Zepelin%201929%20Resto-Bar%20Strada%20Slobozia%2015
+Oradea,Petit Cafe,935,,Piața Libertății 36,http://facebook.com/PetitCafeOradea,https://www.google.com/maps/search/?api=1&query=Petit%20Cafe%20Pia%C8%9Ba%20Libert%C4%83%C8%9Bii%2036
+Cluj,Hemingway Cocktail Bar,908,,Strada Sextil Pușcariu 9,,https://www.google.com/maps/search/?api=1&query=Hemingway%20Cocktail%20Bar%20Strada%20Sextil%20Pu%C8%99cariu%209
+București,"Baristro, bloc C",890,,Bulevardul Mărășești 2B,https://www.facebook.com/baristro/,https://www.google.com/maps/search/?api=1&query=Baristro%2C%20bloc%20C%20Bulevardul%20M%C4%83r%C4%83%C8%99e%C8%99ti%202B
+București,Bistro HB,886,,Strada Mătăsari 49,,https://www.google.com/maps/search/?api=1&query=Bistro%20HB%20Strada%20M%C4%83t%C4%83sari%2049
+Iași,Goldoni,873,,Bulevardul Ștefan cel Mare și Sfânt Numărul 18,https://ro-ro.facebook.com/pizzeria.goldoni/,https://www.google.com/maps/search/?api=1&query=Goldoni%20Bulevardul%20%C8%98tefan%20cel%20Mare%20%C8%99i%20Sf%C3%A2nt%20Num%C4%83rul%2018
+Constanța,Sophie Patisserie,872,,Strada Dezrobirii 101,,https://www.google.com/maps/search/?api=1&query=Sophie%20Patisserie%20Strada%20Dezrobirii%20101
+Oradea,Bodega,851,,Strada Arany János 7,https://www.facebook.com/Bodega-620505288019602/,https://www.google.com/maps/search/?api=1&query=Bodega%20Strada%20Arany%20J%C3%A1nos%207
+București,Napoletinii (Tineretului),841,,Strada Lânăriei 90,,https://www.google.com/maps/search/?api=1&query=Napoletinii%20%28Tineretului%29%20Strada%20L%C3%A2n%C4%83riei%2090
+Sibiu,Stravagante Caffe,836,,Strada Fuiorului 6,https://www.facebook.com/StravaganteCaffeSibiu/,https://www.google.com/maps/search/?api=1&query=Stravagante%20Caffe%20Strada%20Fuiorului%206
+Constanța,La Fontanella,827,,Strada Remus Opreanu 5-7,,https://www.google.com/maps/search/?api=1&query=La%20Fontanella%20Strada%20Remus%20Opreanu%205-7
+Cluj,Studio 26,799,,Strada Piezișă 26,,https://www.google.com/maps/search/?api=1&query=Studio%2026%20Strada%20Piezi%C8%99%C4%83%2026
+Oradea,Pizzeria Why Not Oradea,799,,Strada Bicazului 1B,,https://www.google.com/maps/search/?api=1&query=Pizzeria%20Why%20Not%20Oradea%20Strada%20Bicazului%201B
+București,Perfect Simplu Specialty Coffee & Brunch,799,,Splaiul Independenței nr 17,https://www.instagram.com/perfect.simplu.coffeeshop/,https://www.google.com/maps/search/?api=1&query=Perfect%20Simplu%20Specialty%20Coffee%20%26%20Brunch%20Splaiul%20Independen%C8%9Bei%20nr%2017
+Sibiu,Imperium pub,766,,Strada Nicolae Bălcescu 24,,https://www.google.com/maps/search/?api=1&query=Imperium%20pub%20Strada%20Nicolae%20B%C4%83lcescu%2024
+Constanța,Rozmarine,761,,Strada Vasile Canarache 4,https://www.facebook.com/rozmarine.constanta,https://www.google.com/maps/search/?api=1&query=Rozmarine%20Strada%20Vasile%20Canarache%204
+Timișoara,Cuib d'Arte,748,,Strada Mărășești 14,,https://www.google.com/maps/search/?api=1&query=Cuib%20d%27Arte%20Strada%20M%C4%83r%C4%83%C8%99e%C8%99ti%2014
+Brașov,Mori di Sicilia,740,,Strada Michael Weiss 14,,https://www.google.com/maps/search/?api=1&query=Mori%20di%20Sicilia%20Strada%20Michael%20Weiss%2014
+București,SUBURA BISTRO,718,,Strada Gabroveni 35-37,,https://www.google.com/maps/search/?api=1&query=SUBURA%20BISTRO%20Strada%20Gabroveni%2035-37
+Oradea,Restaurant Black Eagle,717,,Piața Unirii,https://www.facebook.com/Blackeaglepub/,https://www.google.com/maps/search/?api=1&query=Restaurant%20Black%20Eagle%20Pia%C8%9Ba%20Unirii
+Constanța,Green Pub Constanța,692,,Piața Ovidiu,,https://www.google.com/maps/search/?api=1&query=Green%20Pub%20Constan%C8%9Ba%20Pia%C8%9Ba%20Ovidiu
+Timișoara,One Pub Shisha Lounge,674,,Strada Episcop Augustin Pacha 6,,https://www.google.com/maps/search/?api=1&query=One%20Pub%20Shisha%20Lounge%20Strada%20Episcop%20Augustin%20Pacha%206
+Constanța,Pirouette,665,,Bulevardul Tomis 16,https://m.facebook.com/pirouette.bistro/,https://www.google.com/maps/search/?api=1&query=Pirouette%20Bulevardul%20Tomis%2016
+Constanța,Atic Millennium,641,,Bulevardul Mamaia 135A-137,https://www.facebook.com/atic.millennium,https://www.google.com/maps/search/?api=1&query=Atic%20Millennium%20Bulevardul%20Mamaia%20135A-137
+Cluj,Hubertus New Age,635,,Bulevardul 21 Decembrie 1989 22,,https://www.google.com/maps/search/?api=1&query=Hubertus%20New%20Age%20Bulevardul%2021%20Decembrie%201989%2022
+Oradea,Lokal,623,,Strada Aurel Lazăr 1,https://www.facebook.com/lokal.oradea,https://www.google.com/maps/search/?api=1&query=Lokal%20Strada%20Aurel%20Laz%C4%83r%201
+Timișoara,Senses Speciality Coffee,620,,Strada Matei Corvin 4,,https://www.google.com/maps/search/?api=1&query=Senses%20Speciality%20Coffee%20Strada%20Matei%20Corvin%204
+București,Two Minutes,615,,Strada Constantin Aricescu 50A,,https://www.google.com/maps/search/?api=1&query=Two%20Minutes%20Strada%20Constantin%20Aricescu%2050A
+Sibiu,Eggcellent Brunch & Coffee,612,,Strada Ocnei 19,,https://www.google.com/maps/search/?api=1&query=Eggcellent%20Brunch%20%26%20Coffee%20Strada%20Ocnei%2019
+Sibiu,Sucré,611,,Str. Școala de Înot,,https://www.google.com/maps/search/?api=1&query=Sucr%C3%A9%20Str.%20%C8%98coala%20de%20%C3%8Enot
+Brașov,Cafe Central Brasov - Specialty coffee & cocktail house,569,,Strada Apollonia Hirscher 18,,https://www.google.com/maps/search/?api=1&query=Cafe%20Central%20Brasov%20-%20Specialty%20coffee%20%26%20cocktail%20house%20Strada%20Apollonia%20Hirscher%2018
+Brașov,Hukka Lounge,566,,Strada Republicii 42,,https://www.google.com/maps/search/?api=1&query=Hukka%20Lounge%20Strada%20Republicii%2042
+Sibiu,EROS coffee house,557,,Str. Școala de Înot 5A,https://direct.me/eroscoffee,https://www.google.com/maps/search/?api=1&query=EROS%20coffee%20house%20Str.%20%C8%98coala%20de%20%C3%8Enot%205A
+Sibiu,Petit Patis,553,,Strada Turnului 24,https://www.facebook.com/ArtisanPetitPatis/,https://www.google.com/maps/search/?api=1&query=Petit%20Patis%20Strada%20Turnului%2024
+Timișoara,Stația de Cafea,549,,Bulevardul Revoluției din 1989 13,,https://www.google.com/maps/search/?api=1&query=Sta%C8%9Bia%20de%20Cafea%20Bulevardul%20Revolu%C8%9Biei%20din%201989%2013
+Timișoara,Cofetăria Timeea,537,,Calea Sever Bocu,,https://www.google.com/maps/search/?api=1&query=Cofet%C4%83ria%20Timeea%20Calea%20Sever%20Bocu
+Timișoara,Restaurant Bun Timișoara,528,,Strada Eugeniu de Savoya 13,,https://www.google.com/maps/search/?api=1&query=Restaurant%20Bun%20Timi%C8%99oara%20Strada%20Eugeniu%20de%20Savoya%2013
+București,Nativ Bar Romanesc,521,,Calea Victoriei 114,,https://www.google.com/maps/search/?api=1&query=Nativ%20Bar%20Romanesc%20Calea%20Victoriei%20114
+Constanța,Danelis Coffee & Sweet Bar,518,,Bulevardul Tomis 96,,https://www.google.com/maps/search/?api=1&query=Danelis%20Coffee%20%26%20Sweet%20Bar%20Bulevardul%20Tomis%2096
+Constanța,Restaurant Sophia,493,,Strada Unirii,,https://www.google.com/maps/search/?api=1&query=Restaurant%20Sophia%20Strada%20Unirii
+București,NINE BAR Coffee Shop,481,,Bd. Eroilor 24,,https://www.google.com/maps/search/?api=1&query=NINE%20BAR%20Coffee%20Shop%20Bd.%20Eroilor%2024
+Cluj,Ibric Coffee Shop,477,,Strada Gheorghe Șincai 3,https://www.instagram.com/ibric_coffeeshop/,https://www.google.com/maps/search/?api=1&query=Ibric%20Coffee%20Shop%20Strada%20Gheorghe%20%C8%98incai%203
+Timișoara,Pub,472,,Bulevardul Sudului 5,,https://www.google.com/maps/search/?api=1&query=Pub%20Bulevardul%20Sudului%205
+Timișoara,Casa Timeea - Cofetărie & Laborator,470,,Strada Constructorilor 28,,https://www.google.com/maps/search/?api=1&query=Casa%20Timeea%20-%20Cofet%C4%83rie%20%26%20Laborator%20Strada%20Constructorilor%2028
+Timișoara,Meron Timișoara,468,,Strada Johann Wolfgang von Goethe 2,,https://www.google.com/maps/search/?api=1&query=Meron%20Timi%C8%99oara%20Strada%20Johann%20Wolfgang%20von%20Goethe%202
+Sibiu,PerTutti Ristorante,460,,Str. Hipodromului 3,,https://www.google.com/maps/search/?api=1&query=PerTutti%20Ristorante%20Str.%20Hipodromului%203
+Timișoara,Bar Leone,447,,Strada Daliei,,https://www.google.com/maps/search/?api=1&query=Bar%20Leone%20Strada%20Daliei
+Brașov,Propaganda,430,,Strada Lungă 161A,,https://www.google.com/maps/search/?api=1&query=Propaganda%20Strada%20Lung%C4%83%20161A
+Brașov,Gusto,421,,Strada Vasile Alecsandri 22,,https://www.google.com/maps/search/?api=1&query=Gusto%20Strada%20Vasile%20Alecsandri%2022
+Iași,Schnitzel House,420,,Strada Doctor Emil Savini 6,,https://www.google.com/maps/search/?api=1&query=Schnitzel%20House%20Strada%20Doctor%20Emil%20Savini%206
+Timișoara,The Station Pub,404,,Strada Gheorghe Lazăr 33,https://www.facebook.com/thestationpubtimisoara/,https://www.google.com/maps/search/?api=1&query=The%20Station%20Pub%20Strada%20Gheorghe%20Laz%C4%83r%2033
+Constanța,Ce-mi place!,404,,Strada Răzoare 81b,https://www.facebook.com/CofetariaCemiplace,https://www.google.com/maps/search/?api=1&query=Ce-mi%20place%21%20Strada%20R%C4%83zoare%2081b
+Brașov,"Rebela Donatella, intrare prin Ando's",400,,Bulevardul 15 Noiembrie 6,,https://www.google.com/maps/search/?api=1&query=Rebela%20Donatella%2C%20intrare%20prin%20Ando%27s%20Bulevardul%2015%20Noiembrie%206
+Constanța,MAGICAL PUB SRL,397,,Bulevardul Tomis 20-26,,https://www.google.com/maps/search/?api=1&query=MAGICAL%20PUB%20SRL%20Bulevardul%20Tomis%2020-26
+București,"Kohi Grigorescu, Bulevard",394,,Bulevardul Nicolae Grigorescu 34 D,,https://www.google.com/maps/search/?api=1&query=Kohi%20Grigorescu%2C%20Bulevard%20Bulevardul%20Nicolae%20Grigorescu%2034%20D
+Oradea,Oasis Garden,393,,Strada Franz Schubert 1,https://m.facebook.com/oasis.garden.oradea/,https://www.google.com/maps/search/?api=1&query=Oasis%20Garden%20Strada%20Franz%20Schubert%201
+Constanța,Trei,388,,Strada Mircea cel Bătrân nr. 47,,https://www.google.com/maps/search/?api=1&query=Trei%20Strada%20Mircea%20cel%20B%C4%83tr%C3%A2n%20nr.%2047
+Timișoara,Legal Coffee,380,,Bulevardul Eroilor de la Tisa 19,,https://www.google.com/maps/search/?api=1&query=Legal%20Coffee%20Bulevardul%20Eroilor%20de%20la%20Tisa%2019
+Sibiu,Maya Lounge & Bar,373,,Strada George Coșbuc 2,https://www.facebook.com/mayaloungebarsibiu/,https://www.google.com/maps/search/?api=1&query=Maya%20Lounge%20%26%20Bar%20Strada%20George%20Co%C8%99buc%202
+Timișoara,D'arc,370,,Piața Unirii 5,http://www.facebook.com/club.darc.timisoara,https://www.google.com/maps/search/?api=1&query=D%27arc%20Pia%C8%9Ba%20Unirii%205
+Timișoara,VIM,367,,Strada General Henri Berthelot 7,,https://www.google.com/maps/search/?api=1&query=VIM%20Strada%20General%20Henri%20Berthelot%207
+Cluj,Bardot Pub & Restaurant,365,,Piața Muzeului 3,,https://www.google.com/maps/search/?api=1&query=Bardot%20Pub%20%26%20Restaurant%20Pia%C8%9Ba%20Muzeului%203
+Constanța,Musafir Efendi,364,,Bulevardul Tomis 40,,https://www.google.com/maps/search/?api=1&query=Musafir%20Efendi%20Bulevardul%20Tomis%2040
+București,"Chouette Bistro, Bloc G1",355,,Bulevardul Unirii 65,,https://www.google.com/maps/search/?api=1&query=Chouette%20Bistro%2C%20Bloc%20G1%20Bulevardul%20Unirii%2065
+Oradea,BEANTASTIC.COFFEE (Mr. Bean),352,,Strada Moscovei nr. 1-3,,https://www.google.com/maps/search/?api=1&query=BEANTASTIC.COFFEE%20%28Mr.%20Bean%29%20Strada%20Moscovei%20nr.%201-3
+Brașov,contrast.hub,344,,Strada Nicolae Bălcescu 10,,https://www.google.com/maps/search/?api=1&query=contrast.hub%20Strada%20Nicolae%20B%C4%83lcescu%2010
+Timișoara,Alice Kyteler,341,,Piața Unirii 9,,https://www.google.com/maps/search/?api=1&query=Alice%20Kyteler%20Pia%C8%9Ba%20Unirii%209
+Cluj,Turbo Cafe,339,,Strada Frunzișului 76,http://www.instagram.com/cafeturbo,https://www.google.com/maps/search/?api=1&query=Turbo%20Cafe%20Strada%20Frunzi%C8%99ului%2076
+Sibiu,Violin Cafe,335,,Strada Dorului 22,,https://www.google.com/maps/search/?api=1&query=Violin%20Cafe%20Strada%20Dorului%2022
+Iași,Cofetaria Sorana,334,,Bulevardul Nicolae Iorga 40,,https://www.google.com/maps/search/?api=1&query=Cofetaria%20Sorana%20Bulevardul%20Nicolae%20Iorga%2040
+Constanța,Nobless Café,326,,Șoseaua Mangaliei 1,,https://www.google.com/maps/search/?api=1&query=Nobless%20Caf%C3%A9%20%C8%98oseaua%20Mangaliei%201
+Oradea,Arome bistro&caffe,308,,Strada Corneliu Coposu 31,,https://www.google.com/maps/search/?api=1&query=Arome%20bistro%26caffe%20Strada%20Corneliu%20Coposu%2031
+Brașov,Cosmo Bistro,302,,Strada Sfântul Ioan 26,,https://www.google.com/maps/search/?api=1&query=Cosmo%20Bistro%20Strada%20Sf%C3%A2ntul%20Ioan%2026
+Constanța,Urban 16,301,,Strada Aurora nr. 2,,https://www.google.com/maps/search/?api=1&query=Urban%2016%20Strada%20Aurora%20nr.%202
+Brașov,BO coffee shop,297,,Strada Apollonia Hirscher 10,,https://www.google.com/maps/search/?api=1&query=BO%20coffee%20shop%20Strada%20Apollonia%20Hirscher%2010
+Sibiu,LACAFEI SPECIALTY COFFEE,287,,Strada Rennes 3,https://www.facebook.com/LaCafei/,https://www.google.com/maps/search/?api=1&query=LACAFEI%20SPECIALTY%20COFFEE%20Strada%20Rennes%203
+Oradea,DOINA - Deserturi cu suflet,257,,Strada Primăriei,,https://www.google.com/maps/search/?api=1&query=DOINA%20-%20Deserturi%20cu%20suflet%20Strada%20Prim%C4%83riei
+Sibiu,Casuta Dulce Sibiu(Marci Mar),257,,Strada Konrad Haas 1,,https://www.google.com/maps/search/?api=1&query=Casuta%20Dulce%20Sibiu%28Marci%20Mar%29%20Strada%20Konrad%20Haas%201
+Timișoara,Atelierul de Kürtös Tm,252,,Strada Alba Iulia 2,,https://www.google.com/maps/search/?api=1&query=Atelierul%20de%20K%C3%BCrt%C3%B6s%20Tm%20Strada%20Alba%20Iulia%202
+Constanța,Nuruk,251,,Bulevardul Tomis 43,,https://www.google.com/maps/search/?api=1&query=Nuruk%20Bulevardul%20Tomis%2043

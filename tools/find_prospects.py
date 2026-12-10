@@ -22,20 +22,49 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/130.0 Safari/537.36")
 CONSENT = "SOCS=CAESEwgDEgk0ODE3Nzk3MjQaAmVuIAEaBgiA_LyaBg"
 
-# Centrele orașelor, ca să știe Google unde să caute.
+# Centrele orașelor, ca să știe Google unde să caute, și limba în care se
+# caută acolo (Google întoarce fișele în limba cerută).
 CITIES = {
-    "бендеры": (46.8228, 29.4820),
-    "тирасполь": (46.8403, 29.6433),
-    "рыбница": (47.7667, 29.0000),
-    "дубоссары": (47.2667, 29.1667),
-    "слободзея": (46.7333, 29.7000),
-    "кишинёв": (47.0245, 28.8323),
-    "кишинев": (47.0245, 28.8323),
-    "бельцы": (47.7615, 27.9292),
-    "комрат": (46.2983, 28.6592),
-    "кагул": (45.9042, 28.1944),
-    "унгены": (47.2050, 27.8000),
-    "орхей": (47.3831, 28.8236),
+    # Moldova și Transnistria — se caută în rusă
+    "бендеры": (46.8228, 29.4820, "ru"),
+    "тирасполь": (46.8403, 29.6433, "ru"),
+    "рыбница": (47.7667, 29.0000, "ru"),
+    "дубоссары": (47.2667, 29.1667, "ru"),
+    "слободзея": (46.7333, 29.7000, "ru"),
+    "кишинёв": (47.0245, 28.8323, "ru"),
+    "кишинев": (47.0245, 28.8323, "ru"),
+    "бельцы": (47.7615, 27.9292, "ru"),
+    "комрат": (46.2983, 28.6592, "ru"),
+    "кагул": (45.9042, 28.1944, "ru"),
+    "унгены": (47.2050, 27.8000, "ru"),
+    "орхей": (47.3831, 28.8236, "ru"),
+    # România — se caută în română
+    "bucurești": (44.4268, 26.1025, "ro"),
+    "bucuresti": (44.4268, 26.1025, "ro"),
+    "cluj": (46.7712, 23.6236, "ro"),
+    "cluj-napoca": (46.7712, 23.6236, "ro"),
+    "iași": (47.1585, 27.6014, "ro"),
+    "iasi": (47.1585, 27.6014, "ro"),
+    "timișoara": (45.7489, 21.2087, "ro"),
+    "timisoara": (45.7489, 21.2087, "ro"),
+    "constanța": (44.1598, 28.6348, "ro"),
+    "constanta": (44.1598, 28.6348, "ro"),
+    "brașov": (45.6427, 25.5887, "ro"),
+    "brasov": (45.6427, 25.5887, "ro"),
+    "oradea": (47.0465, 21.9189, "ro"),
+    "sibiu": (45.7983, 24.1256, "ro"),
+    "craiova": (44.3302, 23.7949, "ro"),
+    "galați": (45.4353, 28.0080, "ro"),
+    "galati": (45.4353, 28.0080, "ro"),
+    "ploiești": (44.9369, 26.0125, "ro"),
+    "ploiesti": (44.9369, 26.0125, "ro"),
+    "arad": (46.1866, 21.3123, "ro"),
+}
+
+# Ce se caută implicit, pe limbă.
+DEFAULT_WHAT = {
+    "ru": ["кафе", "ресторан", "пиццерия", "суши", "бар", "кофейня"],
+    "ro": ["restaurant", "cafenea", "pizzerie", "bar", "cofetărie", "bistro"],
 }
 
 # Gazde care apar în fișă dar nu sunt site-ul afacerii.
@@ -45,9 +74,9 @@ NOT_A_SITE = re.compile(
 SOCIAL = re.compile(r"instagram|facebook|vk\.com|t\.me|telegram", re.I)
 
 
-def fetch(query, lat, lon):
+def fetch(query, lat, lon, lang="ru"):
     url = "https://www.google.com/search?" + urllib.parse.urlencode({
-        "tbm": "map", "hl": "ru", "q": query,
+        "tbm": "map", "hl": lang, "q": query,
         "pb": (f"!4m12!1m3!1d14000!2d{lon}!3d{lat}!2m3!1f0!2f0!3f0"
                "!3m2!1i1280!2i800!4f13.1!7i20!10b1"),
     })
@@ -65,8 +94,11 @@ def fetch(query, lat, lon):
 
 
 # Adresa completă a fiecărei fișe: "Nume, strada, [oraș,] țara".
-ADDRESS = re.compile(r'"([^"]{3,60}?), ((?:Strada|Bulevardul|ул\.|str\.|бул\.)[^"]{2,60}?), '
-                     r'([^"]{0,40}?(?:Молдова|Moldova))"')
+ADDRESS = re.compile(
+    r'"([^"]{3,60}?), '
+    r'((?:Strada|Str\.|Bulevardul|Bd\.|Calea|Șoseaua|Soseaua|Piața|Piata|Aleea|'
+    r'Splaiul|Intrarea|ул\.|str\.|бул\.)[^"]{2,60}?), '
+    r'([^"]{0,40}?(?:Молдова|Moldova|România|Romania))"')
 
 
 def parse(raw):
@@ -94,8 +126,14 @@ def parse(raw):
         anchor = max((b for b in bounds if b <= match.start()), default=match.start())
         window = raw[max(0, anchor - 1200):anchor + 1200]
         # Mia se scrie cu spațiu neîntrerupt: "Отзывов: 1 289".
-        reviews = re.search(r"Отзывов: ([\d  ]+)", window)
-        rating = re.search(r",(\d\.\d),\[", window)
+        # Rusă: "Отзывов: 573".  Română: "288 recenzii".  Mia se scrie cu
+        # spațiu neîntrerupt sau punct, după limbă.
+        reviews = (re.search(r"Отзывов: ?([\d\u00a0 .,]+)", window)
+                   or re.search(r"([\d\u00a0 .,]+) ?recenzii", window)
+                   or re.search(r"([\d\u00a0 .,]+) ?reviews", window))
+        # Nota apare ca 4.6 sau, în română, 4,6.
+        rating_m = re.search(r",(\d[.,]\d),\[", window)
+        rating = rating_m.group(1).replace(",", ".") if rating_m else ""
         urls = re.findall(r'"(https?://[^"\\]{5,90})"', window)
 
         # Telefonul nu se leagă sigur de fișa potrivită în acest răspuns, așa
@@ -104,7 +142,7 @@ def parse(raw):
             "name": name,
             "address": street,
             "reviews": int(re.sub(r"\D", "", reviews.group(1))) if reviews else 0,
-            "rating": rating.group(1) if rating else "",
+            "rating": rating,
             "site": next((u for u in urls if not NOT_A_SITE.search(u)), ""),
             "social": next((u for u in urls if SOCIAL.search(u)), ""),
             "maps": "https://www.google.com/maps/search/?api=1&query=" +
@@ -121,10 +159,9 @@ def parse(raw):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("city", help="orașul, în rusă (ex. Тирасполь)")
-    parser.add_argument("--what", nargs="+",
-                        default=["кафе", "ресторан", "пиццерия", "суши", "бар", "кофейня"],
-                        help="ce tipuri de afaceri cauți")
+    parser.add_argument("city", help="orașul (ex. Тирасполь, București, Cluj)")
+    parser.add_argument("--what", nargs="+", default=None,
+                        help="ce tipuri de afaceri cauți (implicit: după limba orașului)")
     parser.add_argument("--min-reviews", type=int, default=20,
                         help="ignoră afacerile cu mai puține recenzii (implicit 20)")
     parser.add_argument("--csv", help="salvează rezultatul într-un fișier CSV")
@@ -136,15 +173,16 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-    key = args.city.lower().replace("ё", "ё")
+    key = args.city.lower()
     if key not in CITIES:
         sys.exit(f"Oraș necunoscut: {args.city}\nCunoscute: {', '.join(CITIES)}")
-    lat, lon = CITIES[key]
+    lat, lon, lang = CITIES[key]
+    what_list = args.what or DEFAULT_WHAT[lang]
 
     found = {}
-    for what in args.what:
+    for what in what_list:
         print(f"caut: {what} {args.city} …", file=sys.stderr)
-        raw = fetch(f"{what} {args.city}", lat, lon)
+        raw = fetch(f"{what} {args.city}", lat, lon, lang)
         if raw:
             found.update(parse(raw))
         time.sleep(1)
@@ -166,14 +204,14 @@ def main():
         print(f"{r['name'][:34]:34} {r['reviews']:>5} {r['rating']:>5}  "
               f"{r['address'][:32]:32} {social or r['site'][:34]}")
 
-    print(f"\n{len(rows)} потенциальных клиентов в городе {args.city}")
+    print(f"\n{len(rows)} clienți potențiali în {args.city}")
 
     if args.csv:
         with open(args.csv, "w", newline="", encoding="utf-8-sig") as fh:
             writer = csv.DictWriter(fh, fieldnames=list(rows[0]))
             writer.writeheader()
             writer.writerows(rows)
-        print(f"Сохранено: {args.csv}")
+        print(f"Salvat: {args.csv}")
 
 
 if __name__ == "__main__":
