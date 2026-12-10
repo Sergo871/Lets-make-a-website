@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ironside Barber Co. — Classic Cuts, Modern Edge</title>
+<meta name="description" content="Ironside Barber Co. — precision fades, beard sculpting and hot towel shaves. Walk-ins welcome, booking by phone. Open Mon–Sat.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Ironside Barber Co.">
+<meta property="og:description" content="Precision fades, beard sculpting and hot towel shaves.">
+<meta property="og:image" content="img/fade.webp">
+<meta name="theme-color" content="#0C0A09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230C0A09'/%3E%3Cpath d='M7 6l10 12M17 6L7 18' stroke='%23D9A441' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "Ironside Barber Co.",
+  "image": "img/fade.webp",
+  "telephone": "+15550142",
+  "priceRange": "$$",
+  "address": {"@type": "PostalAddress", "streetAddress": "48 Foundry Street", "addressLocality": "Northgate"},
+  "openingHours": ["Mo-Fr 09:00-20:00", "Sa 09:00-18:00"]
+}
+</script>
+<style>
+:root{
+  --ink:#0C0A09;
+  --ink-2:#161312;
+  --ink-3:#1C1917;
+  --paper:#FAFAF9;
+  --gold:#D9A441;
+  --gold-deep:#A16207;
+  --on-dark:#F5F1EC;
+  --on-dark-dim:#A8A09A;
+  --line:rgba(245,241,236,.14);
+  --radius:4px;
+  --display:"Cormorant",Georgia,serif;
+  --body:"Montserrat",system-ui,-apple-system,sans-serif;
+  --section:clamp(72px,11vw,140px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--on-dark);font:400 16px/1.7 var(--body);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+@media (max-width:600px){.wrap{width:calc(100% - 32px)}}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--ink);padding:10px 18px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* Shared bits */
+.eyebrow{display:flex;align-items:center;gap:14px;font:600 12px/1 var(--body);letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;flex:none}
+.lead{color:var(--on-dark-dim);font-size:clamp(16px,1.7vw,18px);max-width:58ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 30px;border:1px solid transparent;border-radius:var(--radius);font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:#e8bb62}
+.btn-line{border-color:var(--line);color:var(--on-dark)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+.icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .35s var(--ease),border-color .35s}
+.hdr.on{background:rgba(12,10,9,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:78px}
+.brand{display:flex;flex-direction:column;gap:2px;text-decoration:none;line-height:1}
+.brand b{font:700 21px/1 var(--display);letter-spacing:.06em}
+.brand span{font:600 9px/1 var(--body);letter-spacing:.34em;color:var(--gold)}
+.nav{display:none;gap:34px}
+.nav a{font:500 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--on-dark);padding:6px 0;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.hdr .btn{display:none;min-height:44px;padding:12px 22px}
+@media (min-width:980px){.nav{display:flex}.hdr .btn{display:inline-flex}}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;isolation:isolate}
+/* The hero photo sits behind the text, so it must be positioned whether or
+   not it is wrapped in <picture> for the mobile art direction. */
+.hero picture,.hero>img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,10,9,.72) 0%,rgba(12,10,9,.3) 30%,rgba(12,10,9,.82) 72%,rgba(12,10,9,.95) 100%)}
+/* The phone photo is busier and the text sits over all of it, so darken more. */
+@media (max-width:700px){
+  .hero::after{background:linear-gradient(180deg,rgba(12,10,9,.7) 0%,rgba(12,10,9,.78) 35%,rgba(12,10,9,.92) 100%)}
+}
+.hero-in{padding:150px 0 clamp(72px,10vh,110px)}
+.hero h1{font-size:clamp(54px,11vw,128px);letter-spacing:-.015em;margin:20px 0 22px}
+.hero h1 i{display:block;font-style:italic;font-weight:500;color:var(--gold)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--on-dark-dim)}
+.hero .meta b{color:var(--on-dark);font-weight:600}
+
+/* Section scaffold */
+.sec{padding-block:var(--section)}
+.sec-head{max-width:640px;margin-bottom:62px}
+.sec-head h2{font-size:clamp(38px,5.6vw,66px);margin:18px 0 18px}
+
+/* Services */
+.svc{display:grid;gap:0;border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:1fr auto;gap:8px 28px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line);transition:padding-left .3s var(--ease)}
+.svc-row:hover{padding-left:12px}
+.svc-row h3{font-size:clamp(23px,3vw,30px);font-weight:600}
+.svc-row p{grid-column:1/-1;color:var(--on-dark-dim);font-size:15px;max-width:62ch}
+.price{font:600 20px/1 var(--display);color:var(--gold);white-space:nowrap}
+.price small{font-size:13px;color:var(--on-dark-dim);font-family:var(--body);font-weight:400;margin-left:8px}
+@media (min-width:860px){.svc-row p{grid-column:1;max-width:52ch}}
+
+/* Split */
+.split{display:grid;gap:44px;align-items:center}
+.split img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius)}
+@media (min-width:900px){.split{grid-template-columns:1fr 1fr;gap:80px}.split.flip>*:first-child{order:2}}
+.stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:16px 48px;margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
+.stats b{display:block;font:600 40px/1 var(--display);color:var(--gold)}
+.stats span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-dim)}
+
+/* Band */
+.band{background:var(--ink-3)}
+
+/* Gallery */
+.gal{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+.gal figure{margin:0;overflow:hidden;border-radius:var(--radius);background:var(--ink-3)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.gal figure:hover img{transform:scale(1.06)}
+.gal .tall{grid-row:span 2}
+@media (min-width:820px){.gal{grid-template-columns:repeat(4,1fr);grid-auto-rows:230px}}
+@media (max-width:819px){.gal img{aspect-ratio:1}.gal .tall img{aspect-ratio:1/2}}
+
+/* Quotes */
+.quotes{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.quote{border:1px solid var(--line);border-radius:var(--radius);padding:34px;display:flex;flex-direction:column;gap:18px}
+.stars{display:flex;gap:4px;color:var(--gold)}
+.stars svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.quote blockquote{margin:0;font:500 19px/1.55 var(--display)}
+.quote figcaption{margin-top:auto;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-dim)}
+
+/* Visit */
+.visit{display:grid;gap:44px}
+@media (min-width:900px){.visit{grid-template-columns:1fr 1fr;gap:80px}}
+.info{display:grid;gap:30px}
+.info-row{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.info-row .icon{width:20px;height:20px;color:var(--gold);margin-top:5px}
+.info-row h3{font:600 11px/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--on-dark-dim);margin-bottom:9px}
+.info-row a{text-decoration:none;font-size:17px}
+.info-row a:hover{color:var(--gold)}
+.hours{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px}
+.hours li{display:flex;justify-content:space-between;gap:20px;max-width:330px}
+.hours li.off{color:var(--on-dark-dim)}
+.hours li.now{color:var(--gold);font-weight:600}
+
+/* Footer */
+.ftr{border-top:1px solid var(--line);padding:46px 0 110px;font-size:13px;color:var(--on-dark-dim)}
+.ftr-in{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.ftr a{color:var(--on-dark);text-decoration:none}
+.ftr a:hover{color:var(--gold)}
+@media (min-width:980px){.ftr{padding-bottom:46px}}
+
+/* Mobile bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(12,10,9,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.bar .btn{min-height:50px;padding:12px 10px;font-size:11px}
+@media (min-width:980px){.bar{display:none}}
+
+/* Reveal */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8-8-2z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="Ironside Barber Co. — home">
+      <b>IRONSIDE</b><span>BARBER CO.</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#story">The Shop</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-gold" href="tel:+15550142"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Book a chair</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <picture>
+      <source media="(max-width:700px)" srcset="img/mirror.webp">
+      <img src="img/fade.webp" alt="" width="1600" height="1066" fetchpriority="high">
+    </picture>
+    <div class="wrap hero-in">
+      <span class="eyebrow">Est. 2009 · Northgate</span>
+      <h1>Sharp Looks.<i>Zero Fuss.</i></h1>
+      <p class="lead">Precision fades, beard sculpting and hot towel shaves — done properly, by barbers who have been doing this for a decade. No app, no upsell. Just a good chair and a better haircut.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="tel:+15550142"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Book a chair</a>
+        <a class="btn btn-line" href="#services">See services &amp; prices<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="meta">
+        <span><b>Mon–Fri</b> 9:00 – 20:00</span>
+        <span><b>Sat</b> 9:00 – 18:00</span>
+        <span><b>Walk-ins</b> welcome</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Services</span>
+        <h2>What we do, and what it costs</h2>
+        <p class="lead">Honest pricing, posted up front. Every cut finishes with a hot towel and a straight-razor neck finish — no extra charge.</p>
+      </div>
+      <div class="svc rv">
+        <article class="svc-row">
+          <h3>Signature Cut</h3>
+          <span class="price">$38<small>45 min</small></span>
+          <p>Consultation, scissor or clipper work, wash, style and a straight-razor neckline.</p>
+        </article>
+        <article class="svc-row">
+          <h3>Skin Fade</h3>
+          <span class="price">$42<small>50 min</small></span>
+          <p>Blended down to the skin, cleaned up with a razor. The one we are known for.</p>
+        </article>
+        <article class="svc-row">
+          <h3>Beard Sculpt</h3>
+          <span class="price">$28<small>30 min</small></span>
+          <p>Shaped, lined and softened with hot towels and beard oil.</p>
+        </article>
+        <article class="svc-row">
+          <h3>Hot Towel Shave</h3>
+          <span class="price">$35<small>40 min</small></span>
+          <p>The full traditional treatment — steam, lather, straight razor, cold finish.</p>
+        </article>
+        <article class="svc-row">
+          <h3>Cut &amp; Beard</h3>
+          <span class="price">$58<small>70 min</small></span>
+          <p>Our most-booked combination. Walk out completely squared away.</p>
+        </article>
+        <article class="svc-row">
+          <h3>Father &amp; Son</h3>
+          <span class="price">$55<small>60 min</small></span>
+          <p>Two chairs side by side. Kids under 12 get the full treatment, minus the razor.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band" id="story">
+    <div class="wrap">
+      <div class="split rv">
+        <div>
+          <span class="eyebrow">The Shop</span>
+          <h2 style="font-size:clamp(36px,5vw,58px);margin:18px 0 22px">Fifteen years on the same corner</h2>
+          <p class="lead">Ironside started with one chair, one barber and a secondhand mirror. We still cut hair the way we did then: take your time, get it right, send a man out looking better than he came in.</p>
+          <p class="lead" style="margin-top:18px">Three barbers, no receptionist, no booking app. Call us or walk in — if there is a wait, there is coffee.</p>
+          <div class="stats">
+            <div><b>15</b><span>Years open</span></div>
+            <div><b>3</b><span>Barbers</span></div>
+            <div><b>4.9</b><span>Average rating</span></div>
+          </div>
+        </div>
+        <img src="img/chair.webp" alt="A barber finishing a client's cut in the shop" width="900" height="1350" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="gallery">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Gallery</span>
+        <h2>The work speaks</h2>
+      </div>
+      <div class="gal rv">
+        <figure class="tall"><img src="img/mirror.webp" alt="Barber styling a client in front of the mirror" width="900" height="1350" loading="lazy"></figure>
+        <figure><img src="img/tools.webp" alt="Clippers, scissors and razors laid out on the station" width="1600" height="1066" loading="lazy"></figure>
+        <figure><img src="img/scissors.webp" alt="Barber scissors and comb in black and white" width="1400" height="933" loading="lazy"></figure>
+        <figure class="tall"><img src="img/pole.webp" alt="The barber pole outside the shop" width="900" height="1125" loading="lazy"></figure>
+        <figure><img src="img/fade.webp" alt="A skin fade being finished with clippers" width="1600" height="1066" loading="lazy"></figure>
+        <figure><img src="img/shop.webp" alt="Inside the shop during a cut" width="1000" height="1499" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band" id="reviews">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Reviews</span>
+        <h2>What the chair hears</h2>
+      </div>
+      <div class="quotes rv">
+        <figure class="quote">
+          <div class="stars" aria-label="5 out of 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <blockquote>“First barber in years who asked what I actually wanted instead of guessing. Been going back every three weeks since.”</blockquote>
+          <figcaption>Daniel R.</figcaption>
+        </figure>
+        <figure class="quote">
+          <div class="stars" aria-label="5 out of 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <blockquote>“Took my son for his first proper haircut. They made a whole occasion of it. He still talks about it.”</blockquote>
+          <figcaption>Marcus T.</figcaption>
+        </figure>
+        <figure class="quote">
+          <div class="stars" aria-label="5 out of 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <blockquote>“The hot towel shave is worth every cent. Walked out feeling like a different man.”</blockquote>
+          <figcaption>Elias K.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="visit">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Visit</span>
+        <h2>Come in, or call ahead</h2>
+      </div>
+      <div class="visit">
+        <div class="info rv">
+          <div class="info-row">
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <div><h3>Address</h3><a href="#visit">48 Foundry Street, Northgate</a></div>
+          </div>
+          <div class="info-row">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+            <div><h3>Phone</h3><a href="tel:+15550142">(555) 014-2</a></div>
+          </div>
+          <div class="info-row">
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            <div style="min-width:0">
+              <h3>Hours</h3>
+              <ul class="hours" id="hours">
+                <li data-d="1"><span>Monday</span><span>9:00 – 20:00</span></li>
+                <li data-d="2"><span>Tuesday</span><span>9:00 – 20:00</span></li>
+                <li data-d="3"><span>Wednesday</span><span>9:00 – 20:00</span></li>
+                <li data-d="4"><span>Thursday</span><span>9:00 – 20:00</span></li>
+                <li data-d="5"><span>Friday</span><span>9:00 – 20:00</span></li>
+                <li data-d="6"><span>Saturday</span><span>9:00 – 18:00</span></li>
+                <li data-d="0" class="off"><span>Sunday</span><span>Closed</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="info-row">
+            <svg class="icon" aria-hidden="true"><use href="#i-insta"/></svg>
+            <div><h3>Instagram</h3><a href="#visit">@ironsidebarber</a></div>
+          </div>
+        </div>
+        <img class="rv" src="img/tools.webp" alt="The barber's station, tools laid out ready" width="1600" height="1066" loading="lazy" style="width:100%;height:100%;min-height:320px;object-fit:cover;border-radius:var(--radius)">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div>
+      <a class="brand" href="#top" style="margin-bottom:10px"><b>IRONSIDE</b><span>BARBER CO.</span></a>
+      <p style="margin-top:12px">48 Foundry Street, Northgate · Mon–Sat</p>
+    </div>
+    <p>Concept site — design demo, not a real business.</p>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-gold" href="tel:+15550142"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  <a class="btn btn-line" href="#visit"><svg class="icon" aria-hidden="true"><use href="#i-nav"/></svg>Directions</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+
+// Highlight today's row in the opening hours.
+const today = new Date().getDay();
+const row = document.querySelector(`#hours li[data-d="${today}"]`);
+if (row && !row.classList.contains('off')) row.classList.add('now');
+
+// Solid header once the hero starts scrolling away.
+const hdr = document.getElementById('hdr');
+const onScroll = () => hdr.classList.toggle('on', scrollY > 60);
+addEventListener('scroll', onScroll, {passive: true});
+onScroll();
+
+// Fade sections in as they enter the viewport.
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {rootMargin: '0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+}
+</script>
+</body>
+</html>
