@@ -92,6 +92,12 @@ DEFAULT_WHAT = {
 NOT_A_SITE = re.compile(
     r"google\.com|gstatic\.com|googleusercontent|google\.ru|goo\.gl|"
     r"instagram\.com|facebook\.com|fb\.me|vk\.com|t\.me|telegram|wa\.me", re.I)
+# Un "nume" care începe cu un cuvânt de stradă e de fapt o adresă prinsă
+# greșit, nu o afacere.
+STREET = re.compile(
+    r"(Strada|Str\\.|Bulevardul|Bd\\.|Calea|Piața|Piata|Șoseaua|Soseaua|Aleea|"
+    r"Splaiul|Intrarea|ул\\.|улица|бульвар|бул\\.|переулок|Via|Viale|Corso|C\\.so|"
+    r"Calle|Carrer|Avenida|Av\\.|Plaza|Rue|Street|Road|Lane|Avenue)\\b", re.I)
 SOCIAL = re.compile(r"instagram|facebook|vk\.com|t\.me|telegram", re.I)
 
 
@@ -136,7 +142,8 @@ def find_places(raw):
                 if (name and "," not in name and len(name) >= 3
                         and not name[0].isdigit()
                         and not re.fullmatch(r"[A-Z0-9+]{4,9}", name)
-                        and not name.startswith("http")):
+                        and not name.startswith("http")
+                        and not STREET.match(name)):
                     pairs.append((name.replace("\\u0026", "&"), tail))
                 break
     return pairs
