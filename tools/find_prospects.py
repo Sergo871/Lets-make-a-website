@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Caută pe Google Maps afaceri care nu au site — clienți potențiali.
+"""Caută pe Google Maps afaceri a căror fișă nu are link către un site.
+
+ATENȚIE: asta NU înseamnă că afacerea nu are site. Multe au unul, dar
+proprietarul nu l-a adăugat niciodată în fișa Google. Verifică fiecare
+candidat (caută numele pe Google) înainte să-l contactezi.
 
 Folosire:
     python3 tools/find_prospects.py "Тирасполь" --what кафе ресторан пиццерия
     python3 tools/find_prospects.py "Кишинёв" --csv clienti.csv
 
-Întoarce doar afacerile fără site (sau cu Instagram/Facebook în loc de site),
-sortate după numărul de recenzii — cele cu mulți clienți și fără site primele.
+Întoarce afacerile fără link de site în fișă, sortate după recenzii.
 """
 
 import argparse
@@ -128,9 +131,9 @@ def parse(raw):
         # Mia se scrie cu spațiu neîntrerupt: "Отзывов: 1 289".
         # Rusă: "Отзывов: 573".  Română: "288 recenzii".  Mia se scrie cu
         # spațiu neîntrerupt sau punct, după limbă.
-        reviews = (re.search(r"Отзывов: ?([\d\u00a0 .,]+)", window)
-                   or re.search(r"([\d\u00a0 .,]+) ?recenzii", window)
-                   or re.search(r"([\d\u00a0 .,]+) ?reviews", window))
+        reviews = (re.search(r"Отзывов: ?([\d\u00a0 .,]{1,9})\"", window)
+                   or re.search(r"\"([\d\u00a0 .,]{1,9}) recenzii\"", window)
+                   or re.search(r"\"([\d\u00a0 .,]{1,9}) reviews\"", window))
         # Nota apare ca 4.6 sau, în română, 4,6.
         rating_m = re.search(r",(\d[.,]\d),\[", window)
         rating = rating_m.group(1).replace(",", ".") if rating_m else ""
@@ -204,7 +207,8 @@ def main():
         print(f"{r['name'][:34]:34} {r['reviews']:>5} {r['rating']:>5}  "
               f"{r['address'][:32]:32} {social or r['site'][:34]}")
 
-    print(f"\n{len(rows)} clienți potențiali în {args.city}")
+    print(f"\n{len(rows)} candidați în {args.city} — fișa Google nu arată un site.")
+    print("ATENȚIE: mulți pot avea totuși site. Verifică fiecare înainte de a-l contacta.")
 
     if args.csv:
         with open(args.csv, "w", newline="", encoding="utf-8-sig") as fh:
