@@ -62,12 +62,30 @@ CITIES = {
     "ploiești": (44.9369, 26.0125, "ro"),
     "ploiesti": (44.9369, 26.0125, "ro"),
     "arad": (46.1866, 21.3123, "ro"),
+    # Diaspora românească — afaceri ținute de români, în orașe mari din vest.
+    # Proprietarul vorbește româna și plătește în euro sau lire.
+    "roma": (41.9028, 12.4964, "dia"),
+    "milano": (45.4642, 9.1900, "dia"),
+    "torino": (45.0703, 7.6869, "dia"),
+    "madrid": (40.4168, -3.7038, "dia"),
+    "barcelona": (41.3851, 2.1734, "dia"),
+    "londra": (51.5074, -0.1278, "dia"),
+    "london": (51.5074, -0.1278, "dia"),
+    "dublin": (53.3498, -6.2603, "dia"),
+    "berlin": (52.5200, 13.4050, "dia"),
+    "münchen": (48.1351, 11.5820, "dia"),
+    "munchen": (48.1351, 11.5820, "dia"),
+    "paris": (48.8566, 2.3522, "dia"),
+    "bruxelles": (50.8503, 4.3517, "dia"),
+    "viena": (48.2082, 16.3738, "dia"),
 }
 
 # Ce se caută implicit, pe limbă.
 DEFAULT_WHAT = {
     "ru": ["кафе", "ресторан", "пиццерия", "суши", "бар", "кофейня"],
     "ro": ["restaurant", "cafenea", "pizzerie", "bar", "cofetărie", "bistro"],
+    "dia": ["restaurant romanesc", "magazin romanesc", "produse romanesti",
+            "carmangerie romaneasca", "brutarie romaneasca", "alimentara romaneasca"],
 }
 
 # Gazde care apar în fișă dar nu sunt site-ul afacerii.
@@ -96,12 +114,32 @@ def fetch(query, lat, lon, lang="ru"):
     return text[text.index("\n") + 1:] if "\n" in text else ""
 
 
-# Adresa completă a fiecărei fișe: "Nume, strada, [oraș,] țara".
-ADDRESS = re.compile(
-    r'"([^"]{3,60}?), '
-    r'((?:Strada|Str\.|Bulevardul|Bd\.|Calea|Șoseaua|Soseaua|Piața|Piata|Aleea|'
-    r'Splaiul|Intrarea|ул\.|str\.|бул\.)[^"]{2,60}?), '
-    r'([^"]{0,40}?(?:Молдова|Moldova|România|Romania))"')
+def find_places(raw):
+    """Găsește perechile (nume, adresă) din răspuns, fără să depindă de limbă.
+
+    Google scrie adresa fiecărei fișe de două ori: o dată cu numele în față
+    ("Dei Frati, Piața George Enescu 16, Brașov, România") și o dată fără
+    ("Piața George Enescu 16, Brașov, România"). Diferența dintre ele este
+    exact numele, așa că nu trebuie să știm cum se cheamă străzile în fiecare
+    țară — merge la fel în România, Spania sau Italia.
+    """
+    strings = set(re.findall(r'"((?:[^"\\]|\\.){6,140})"', raw))
+    tails = {t for t in strings if t.count(",") >= 1}
+    pairs = []
+    for full in strings:
+        if full.count(",") < 2:
+            continue
+        for tail in tails:
+            if full != tail and full.endswith(", " + tail):
+                name = full[: -len(tail) - 2].strip(" ,")
+                # Numele nu conține virgulă și nu e un cod poștal sau un plus code.
+                if (name and "," not in name and len(name) >= 3
+                        and not name[0].isdigit()
+                        and not re.fullmatch(r"[A-Z0-9+]{4,9}", name)
+                        and not name.startswith("http")):
+                    pairs.append((name.replace("\\u0026", "&"), tail))
+                break
+    return pairs
 
 
 def parse(raw):
@@ -118,19 +156,16 @@ def parse(raw):
         if m.group(1) not in seen_ids:   # fiecare id apare de două ori
             seen_ids.add(m.group(1))
             bounds.append(m.start())
-    places = {}
-    for match in ADDRESS.finditer(raw):
-        name, street = match.group(1).strip(" ,"), match.group(2)
-        if not name or name.startswith(("Strada", "ул.", "http")) or \
-                re.fullmatch(r"[A-Z0-9+]{4,9}", name):
-            continue
-        name = name.replace("\\u0026", "&")
 
-        anchor = max((b for b in bounds if b <= match.start()), default=match.start())
+    places = {}
+    for name, street in find_places(raw):
+        at = raw.find('"%s, %s"' % (name, street))
+        if at < 0:
+            continue
+        anchor = max((b for b in bounds if b <= at), default=at)
         window = raw[max(0, anchor - 1200):anchor + 1200]
-        # Mia se scrie cu spațiu neîntrerupt: "Отзывов: 1 289".
-        # Rusă: "Отзывов: 573".  Română: "288 recenzii".  Mia se scrie cu
-        # spațiu neîntrerupt sau punct, după limbă.
+        # Rusă: "Отзывов: 573".  Română: "288 recenzii".  Engleză: "288 reviews".
+        # Mia se scrie cu spațiu neîntrerupt sau punct, după limbă.
         reviews = (re.search(r"Отзывов: ?([\d\u00a0 .,]{1,9})\"", window)
                    or re.search(r"\"([\d\u00a0 .,]{1,9}) recenzii\"", window)
                    or re.search(r"\"([\d\u00a0 .,]{1,9}) reviews\"", window))
@@ -181,11 +216,12 @@ def main():
         sys.exit(f"Oraș necunoscut: {args.city}\nCunoscute: {', '.join(CITIES)}")
     lat, lon, lang = CITIES[key]
     what_list = args.what or DEFAULT_WHAT[lang]
+    hl = "ro" if lang in ("ro", "dia") else lang
 
     found = {}
     for what in what_list:
         print(f"caut: {what} {args.city} …", file=sys.stderr)
-        raw = fetch(f"{what} {args.city}", lat, lon, lang)
+        raw = fetch(f"{what} {args.city}", lat, lon, hl)
         if raw:
             found.update(parse(raw))
         time.sleep(1)
